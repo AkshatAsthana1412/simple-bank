@@ -1,4 +1,4 @@
-CREATE TABLE "account" (
+CREATE TABLE "accounts" (
   "id" bigserial PRIMARY KEY,
   "owner" varchar NOT NULL,
   "balance" bigint NOT NULL,
@@ -6,13 +6,13 @@ CREATE TABLE "account" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "transaction" (
+CREATE TABLE "transactions" (
   "account_id" bigserial PRIMARY KEY,
   "amount" bigint NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "transfer" (
+CREATE TABLE "transfers" (
   "id" bigserial PRIMARY KEY,
   "from_account" bigint NOT NULL,
   "to_account" bigint NOT NULL,
@@ -20,24 +20,24 @@ CREATE TABLE "transfer" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE INDEX ON "account" ("id");
+CREATE INDEX ON "accounts" ("id");
 
-CREATE INDEX ON "account" ("owner");
+CREATE INDEX ON "accounts" ("owner");
 
-CREATE INDEX ON "transaction" ("account_id");
+CREATE INDEX ON "transactions" ("account_id");
 
-CREATE INDEX ON "transfer" ("from_account");
+CREATE INDEX ON "transfers" ("from_account");
 
-CREATE INDEX ON "transfer" ("to_account");
+CREATE INDEX ON "transfers" ("to_account");
 
-CREATE INDEX ON "transfer" ("from_account", "to_account");
+CREATE INDEX ON "transfers" ("from_account", "to_account");
 
-COMMENT ON COLUMN "transaction"."amount" IS 'can be positive or negative';
+COMMENT ON COLUMN "transactions"."amount" IS 'can be positive or negative';
 
-COMMENT ON COLUMN "transfer"."amount" IS 'must be positive';
+COMMENT ON COLUMN "transfers"."amount" IS 'must be positive';
 
-ALTER TABLE "transaction" ADD FOREIGN KEY ("account_id") REFERENCES "account" ("id");
+ALTER TABLE "transactions" ADD FOREIGN KEY ("account_id") REFERENCES "accounts" ("id");
 
-ALTER TABLE "transfer" ADD FOREIGN KEY ("from_account") REFERENCES "account" ("id");
+ALTER TABLE "transfers" ADD FOREIGN KEY ("from_account") REFERENCES "accounts" ("id");
 
-ALTER TABLE "transfer" ADD FOREIGN KEY ("to_account") REFERENCES "account" ("id");
+ALTER TABLE "transfers" ADD FOREIGN KEY ("to_account") REFERENCES "accounts" ("id");
