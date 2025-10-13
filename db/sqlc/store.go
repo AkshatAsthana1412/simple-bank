@@ -35,3 +35,27 @@ func (s *Store) execTx(ctx context.Context, fn func(*Queries) error) error {
 
 	return tx.Commit()
 }
+
+type TransferTxParams struct {
+	FromAccount int64
+	ToAccount   int64
+	Amount      float64
+}
+
+type TransferTxResult struct {
+	FromAccount     Account
+	ToAccount       Account
+	Transfer        Transfer
+	ToTransaction   Transaction
+	FromTransaction Transaction
+}
+
+// TransferTx performs a money transfer from one account to the other
+// it creates a transfer record, add transactions and update accounts' balance
+func (s *Store) TransferTx(ctx context.Context, args TransferTxParams) (TransferTxResult, error) {
+	var result TransferTxResult
+	err := s.execTx(ctx, func(q *Queries) error {
+		return nil
+	})
+	return result, err
+}
