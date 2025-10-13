@@ -20,9 +20,9 @@ INSERT INTO transfers (
 `
 
 type CreateTransferParams struct {
-	FromAccount int64 `json:"from_account"`
-	ToAccount   int64 `json:"to_account"`
-	Amount      int64 `json:"amount"`
+	FromAccount int64   `json:"from_account"`
+	ToAccount   int64   `json:"to_account"`
+	Amount      float64 `json:"amount"`
 }
 
 func (q *Queries) CreateTransfer(ctx context.Context, arg CreateTransferParams) (Transfer, error) {

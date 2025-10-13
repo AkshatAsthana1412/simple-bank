@@ -1,14 +1,14 @@
 CREATE TABLE "accounts" (
   "id" bigserial PRIMARY KEY,
   "owner" varchar NOT NULL,
-  "balance" bigint NOT NULL,
+  "balance" decimal NOT NULL,
   "currency" varchar NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "transactions" (
   "account_id" bigserial PRIMARY KEY,
-  "amount" bigint NOT NULL,
+  "amount" decimal NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 
@@ -16,7 +16,7 @@ CREATE TABLE "transfers" (
   "id" bigserial PRIMARY KEY,
   "from_account" bigint NOT NULL,
   "to_account" bigint NOT NULL,
-  "amount" bigint NOT NULL,
+  "amount" decimal NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 

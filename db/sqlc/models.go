@@ -11,7 +11,7 @@ import (
 type Account struct {
 	ID        int64        `json:"id"`
 	Owner     string       `json:"owner"`
-	Balance   int64        `json:"balance"`
+	Balance   float64      `json:"balance"`
 	Currency  string       `json:"currency"`
 	CreatedAt sql.NullTime `json:"created_at"`
 }
@@ -19,7 +19,7 @@ type Account struct {
 type Transaction struct {
 	AccountID int64 `json:"account_id"`
 	// can be positive or negative
-	Amount    int64        `json:"amount"`
+	Amount    float64      `json:"amount"`
 	CreatedAt sql.NullTime `json:"created_at"`
 }
 
@@ -28,6 +28,6 @@ type Transfer struct {
 	FromAccount int64 `json:"from_account"`
 	ToAccount   int64 `json:"to_account"`
 	// must be positive
-	Amount    int64        `json:"amount"`
+	Amount    float64      `json:"amount"`
 	CreatedAt sql.NullTime `json:"created_at"`
 }
