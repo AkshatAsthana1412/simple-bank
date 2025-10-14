@@ -55,6 +55,29 @@ type TransferTxResult struct {
 func (s *Store) TransferTx(ctx context.Context, args TransferTxParams) (TransferTxResult, error) {
 	var result TransferTxResult
 	err := s.execTx(ctx, func(q *Queries) error {
+		var err error
+		result.Transfer, err = q.CreateTransfer(ctx, CreateTransferParams(args))
+		if err != nil {
+			return err
+		}
+
+		result.FromTransaction, err = q.CreateTransaction(ctx, CreateTransactionParams{
+			AccountID: args.FromAccount,
+			Amount:    -args.Amount,
+		})
+		if err != nil {
+			return err
+		}
+
+		result.ToTransaction, err = q.CreateTransaction(ctx, CreateTransactionParams{
+			AccountID: args.ToAccount,
+			Amount:    args.Amount,
+		})
+		if err != nil {
+			return err
+		}
+
+		// TODO update accounts' balance
 		return nil
 	})
 	return result, err
