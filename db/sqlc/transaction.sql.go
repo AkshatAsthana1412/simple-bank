@@ -15,7 +15,7 @@ INSERT INTO transactions (
     amount
 ) VALUES (
     $1, $2
-) RETURNING account_id, amount, created_at
+) RETURNING id, account_id, amount, created_at
 `
 
 type CreateTransactionParams struct {
@@ -26,12 +26,17 @@ type CreateTransactionParams struct {
 func (q *Queries) CreateTransaction(ctx context.Context, arg CreateTransactionParams) (Transaction, error) {
 	row := q.db.QueryRowContext(ctx, createTransaction, arg.AccountID, arg.Amount)
 	var i Transaction
-	err := row.Scan(&i.AccountID, &i.Amount, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.AccountID,
+		&i.Amount,
+		&i.CreatedAt,
+	)
 	return i, err
 }
 
 const getTransaction = `-- name: GetTransaction :one
-SELECT account_id, amount, created_at FROM transactions
+SELECT id, account_id, amount, created_at FROM transactions
 WHERE account_id = $1
 LIMIT 1
 `
@@ -39,12 +44,17 @@ LIMIT 1
 func (q *Queries) GetTransaction(ctx context.Context, accountID int64) (Transaction, error) {
 	row := q.db.QueryRowContext(ctx, getTransaction, accountID)
 	var i Transaction
-	err := row.Scan(&i.AccountID, &i.Amount, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.AccountID,
+		&i.Amount,
+		&i.CreatedAt,
+	)
 	return i, err
 }
 
 const listTransactions = `-- name: ListTransactions :many
-SELECT account_id, amount, created_at FROM transactions
+SELECT id, account_id, amount, created_at FROM transactions
 LIMIT $1
 OFFSET $2
 `
@@ -63,7 +73,12 @@ func (q *Queries) ListTransactions(ctx context.Context, arg ListTransactionsPara
 	var items []Transaction
 	for rows.Next() {
 		var i Transaction
-		if err := rows.Scan(&i.AccountID, &i.Amount, &i.CreatedAt); err != nil {
+		if err := rows.Scan(
+			&i.ID,
+			&i.AccountID,
+			&i.Amount,
+			&i.CreatedAt,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

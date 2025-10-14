@@ -7,7 +7,8 @@ CREATE TABLE "accounts" (
 );
 
 CREATE TABLE "transactions" (
-  "account_id" bigserial PRIMARY KEY,
+  "id" bigserial PRIMARY KEY,
+  "account_id" bigint NOT NULL,
   "amount" decimal NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );

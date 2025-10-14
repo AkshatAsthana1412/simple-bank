@@ -17,6 +17,7 @@ type Account struct {
 }
 
 type Transaction struct {
+	ID        int64 `json:"id"`
 	AccountID int64 `json:"account_id"`
 	// can be positive or negative
 	Amount    float64      `json:"amount"`
