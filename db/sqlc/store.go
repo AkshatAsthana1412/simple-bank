@@ -78,7 +78,7 @@ func (s *Store) TransferTx(ctx context.Context, args TransferTxParams) (Transfer
 		}
 
 		// Get account1 and update its balance
-		account1, err := q.GetAccount(ctx, args.FromAccount)
+		account1, err := q.GetAccountForUpdate(ctx, args.FromAccount)
 		if err != nil {
 			return err
 		}
@@ -93,7 +93,7 @@ func (s *Store) TransferTx(ctx context.Context, args TransferTxParams) (Transfer
 		}
 
 		// Get account2 and update its balance
-		account2, err := q.GetAccount(ctx, args.ToAccount)
+		account2, err := q.GetAccountForUpdate(ctx, args.ToAccount)
 		if err != nil {
 			return err
 		}
