@@ -16,7 +16,7 @@ ORDER BY id
 LIMIT $1
 OFFSET $2;
 
--- name: UpdateAccount :exec
+-- name: UpdateAccount :one
 UPDATE accounts
 SET owner = $2, balance = $3, currency = $4
 WHERE id = $1
