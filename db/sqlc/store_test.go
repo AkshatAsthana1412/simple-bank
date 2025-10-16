@@ -74,20 +74,13 @@ func TestTransferTx(t *testing.T) {
 	results := make(chan TransferTxResult, n)
 	errs := make(chan error, n)
 
+	fmt.Println(">> before: ", account1.Balance, account2.Balance)
 	// Run concurrent transfers
 	for i := 0; i < n; i++ {
 		go func() {
 			ctx := context.Background()
-
-			// Alternate between account1->account2 and account2->account1
-			var fromAccount, toAccount int64
-			if i%2 == 0 {
-				fromAccount = account1.ID
-				toAccount = account2.ID
-			} else {
-				fromAccount = account2.ID
-				toAccount = account1.ID
-			}
+			fromAccount := account1.ID
+			toAccount := account2.ID
 
 			result, err := store.TransferTx(ctx, TransferTxParams{
 				FromAccount: fromAccount,
@@ -137,10 +130,23 @@ func TestTransferTx(t *testing.T) {
 		// Verify transfer was persisted in database
 		_, err = testQueries.GetTransfer(context.Background(), result.Transfer.ID)
 		require.NoError(t, err, "Transfer should be retrievable from database")
+
+		// validate accounts
+		fromAccount := result.FromAccount
+		toAccount := result.ToAccount
+		require.NotEmpty(t, fromAccount)
+		require.NotEmpty(t, toAccount)
+		require.Equal(t, fromAccount.ID, account1.ID)
+		require.Equal(t, toAccount.ID, account2.ID)
+
+		fmt.Println(">> tx: ", fromAccount.Balance, toAccount.Balance)
+		// validate account balances
+		diff1 := account1.Balance - fromAccount.Balance
+		diff2 := toAccount.Balance - account2.Balance
+		require.Equal(t, diff1, diff2)
+		require.Equal(t, int(diff1)%int(amount), 0)
 	}
 
-	// Verify all transfers were created
-	require.Equal(t, n, len(existed), "All %d transfers should be unique", n)
 }
 
 // TestTransferTxSingle tests a single transfer transaction

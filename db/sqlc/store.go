@@ -77,7 +77,35 @@ func (s *Store) TransferTx(ctx context.Context, args TransferTxParams) (Transfer
 			return err
 		}
 
-		// TODO update accounts' balance
+		// Get account1 and update its balance
+		account1, err := q.GetAccount(ctx, args.FromAccount)
+		if err != nil {
+			return err
+		}
+		result.FromAccount, err = q.UpdateAccount(ctx, UpdateAccountParams{
+			ID:       account1.ID,
+			Owner:    account1.Owner,
+			Currency: account1.Currency,
+			Balance:  account1.Balance - args.Amount,
+		})
+		if err != nil {
+			return err
+		}
+
+		// Get account2 and update its balance
+		account2, err := q.GetAccount(ctx, args.ToAccount)
+		if err != nil {
+			return err
+		}
+		result.ToAccount, err = q.UpdateAccount(ctx, UpdateAccountParams{
+			ID:       account2.ID,
+			Owner:    account2.Owner,
+			Currency: account2.Currency,
+			Balance:  account2.Balance + args.Amount,
+		})
+		if err != nil {
+			return err
+		}
 		return nil
 	})
 	return result, err
