@@ -19,7 +19,8 @@ func NewServer(s *db.Store) *Server {
 	router := gin.Default()
 	// routes
 	router.POST("/accounts", server.createAccount)
-	// router.GET("/accounts/:id", server.getAccount)
+	router.GET("/accounts/:id", server.getAccount)
+	router.GET("/accounts", server.listAccounts)
 
 	server.router = router
 
@@ -27,7 +28,7 @@ func NewServer(s *db.Store) *Server {
 }
 
 func errResponse(err error) gin.H {
-	return gin.H{"error": err}
+	return gin.H{"error": err.Error()}
 }
 
 func (s *Server) Start(addr string) error {
