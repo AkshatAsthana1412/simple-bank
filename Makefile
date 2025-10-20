@@ -16,5 +16,8 @@ migratedown:
 sqlc:
 	sqlc generate
 
+server:
+	go run main.go
+
 .PHONY:
-	postgres13 createdb dropdb migrateup migratedown sqlc
+	postgres13 createdb dropdb migrateup migratedown sqlc server
