@@ -19,5 +19,7 @@ sqlc:
 server:
 	go run main.go
 
-.PHONY:
-	postgres13 createdb dropdb migrateup migratedown sqlc server
+frontend:
+	cd ./frontend && python3 -m http.server 8000
+
+.PHONY: postgres13 createdb dropdb migrateup migratedown sqlc server frontend
