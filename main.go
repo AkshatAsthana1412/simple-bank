@@ -6,25 +6,27 @@ import (
 
 	server "simple-bank/api"
 	db "simple-bank/db/sqlc"
+	"simple-bank/utils"
 
 	_ "github.com/lib/pq"
 )
 
-const (
-	DB_URL         = "postgresql://root:secret@localhost:5432/simple_bank?sslmode=disable"
-	DRIVER         = "postgres"
-	SERVER_ADDRESS = "0.0.0.0:8080"
-)
-
 func main() {
-	conn, err := sql.Open(DRIVER, DB_URL)
+	config, err := utils.LoadConfig(".")
+	if err != nil {
+		log.Fatal("could not load config ", err)
+	}
+	if err := config.Validate(); err != nil {
+		log.Fatal(err)
+	}
+	conn, err := sql.Open(config.DRIVER, config.DB_URL)
 	if err != nil {
 		log.Fatal("Error connecting to database..", err)
 	}
 
 	store := db.NewStore(conn)
 	srv := server.NewServer(store)
-	if err = srv.Start(SERVER_ADDRESS); err != nil {
+	if err = srv.Start(config.SERVER_ADDRESS); err != nil {
 		log.Fatal("Failed to start the server", err)
 	}
 }
